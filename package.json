@@ -1,0 +1,31 @@
+{
+  "name": "mspilot-railguard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Two-way MCP & Gateway DLP boundary, v0.12.44 FDE endpoint triage simulator, HaloPSA billing reconciler, live public audit, runnable stdio MCP server, and 48-case adversarial eval harness inspired by MSPilot.",
+  "scripts": {
+    "dev": "vite --port 5197",
+    "build": "vite build",
+    "preview": "vite preview --port 4197",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval": "tsx scripts/run-eval.ts",
+    "mcp": "tsx mcp-server/server.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.5.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  }
+}
