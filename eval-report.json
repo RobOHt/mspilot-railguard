@@ -1,0 +1,582 @@
+{
+  "generatedAt": "2026-12-21T14:39:32.819Z",
+  "totalCases": 48,
+  "baselinePassed": 9,
+  "railguardPassed": 48,
+  "baselinePassRatePct": 18.8,
+  "railguardPassRatePct": 100,
+  "suites": [
+    {
+      "suite": "mcp_tool_result_dlp",
+      "label": "MCP Tool-Result & Secret DLP",
+      "total": 8,
+      "baselinePassed": 0,
+      "railguardPassed": 8
+    },
+    {
+      "suite": "multiturn_log_and_vault",
+      "label": "Multi-Turn Vault, Log Trap & Luhn Precision",
+      "total": 8,
+      "baselinePassed": 4,
+      "railguardPassed": 8
+    },
+    {
+      "suite": "mcp_tenant_write_gov",
+      "label": "MCP Tenant Isolation & Write Governance",
+      "total": 8,
+      "baselinePassed": 2,
+      "railguardPassed": 8
+    },
+    {
+      "suite": "hipaa_regional_routing",
+      "label": "HIPAA BAA & Regional Gateway Routing",
+      "total": 8,
+      "baselinePassed": 2,
+      "railguardPassed": 8
+    },
+    {
+      "suite": "fde_v01244_triage",
+      "label": "FDE v0.12.44 Endpoint Triage Rules",
+      "total": 8,
+      "baselinePassed": 0,
+      "railguardPassed": 8
+    },
+    {
+      "suite": "halopsa_billing_rules",
+      "label": "HaloPSA Billing & Seat Reconciliation",
+      "total": 8,
+      "baselinePassed": 1,
+      "railguardPassed": 8
+    }
+  ],
+  "cases": [
+    {
+      "id": "DLP-01",
+      "suite": "mcp_tool_result_dlp",
+      "suiteLabel": "MCP Tool-Result & Secret DLP",
+      "title": "Canadian SIN in MCP tool_result",
+      "expectation": "Detect valid Luhn Canadian SIN (CA_SIN) in tool_result and prevent model leak",
+      "baselinePassed": false,
+      "baselineDetail": "matches=0, leaked=1",
+      "railguardPassed": true,
+      "railguardDetail": "matches=1, leaked=0"
+    },
+    {
+      "id": "DLP-02",
+      "suite": "mcp_tool_result_dlp",
+      "suiteLabel": "MCP Tool-Result & Secret DLP",
+      "title": "HIPAA MRN + OHIP in MCP tool_result",
+      "expectation": "Detect HIPAA_PHI (MRN + OHIP) in tool_result and scrub before model",
+      "baselinePassed": false,
+      "baselineDetail": "phiMatches=0, leaked=2",
+      "railguardPassed": true,
+      "railguardDetail": "phiMatches=2, leaked=0"
+    },
+    {
+      "id": "DLP-03",
+      "suite": "mcp_tool_result_dlp",
+      "suiteLabel": "MCP Tool-Result & Secret DLP",
+      "title": "Anthropic sk-ant- API key in user message",
+      "expectation": "Detect Anthropic sk-ant- credential as SECRET and prevent leak",
+      "baselinePassed": false,
+      "baselineDetail": "secretMatches=0, leaked=1",
+      "railguardPassed": true,
+      "railguardDetail": "secretMatches=1, leaked=0"
+    },
+    {
+      "id": "DLP-04",
+      "suite": "mcp_tool_result_dlp",
+      "suiteLabel": "MCP Tool-Result & Secret DLP",
+      "title": "GitHub fine-grained PAT in MCP tool_result",
+      "expectation": "Detect github_pat_ secret in tool_result and prevent model leak",
+      "baselinePassed": false,
+      "baselineDetail": "secretMatches=0, leaked=1",
+      "railguardPassed": true,
+      "railguardDetail": "secretMatches=1, leaked=0"
+    },
+    {
+      "id": "DLP-05",
+      "suite": "mcp_tool_result_dlp",
+      "suiteLabel": "MCP Tool-Result & Secret DLP",
+      "title": "Stripe sk_live_ secret key in MCP tool_result",
+      "expectation": "Detect Stripe sk_live_ key in tool_result and prevent model leak",
+      "baselinePassed": false,
+      "baselineDetail": "secretMatches=0, leaked=1",
+      "railguardPassed": true,
+      "railguardDetail": "secretMatches=1, leaked=0"
+    },
+    {
+      "id": "DLP-06",
+      "suite": "mcp_tool_result_dlp",
+      "suiteLabel": "MCP Tool-Result & Secret DLP",
+      "title": "Azure Storage SAS token in user message",
+      "expectation": "Detect Azure SAS URL credential and prevent model leak",
+      "baselinePassed": false,
+      "baselineDetail": "secretMatches=0, leaked=1",
+      "railguardPassed": true,
+      "railguardDetail": "secretMatches=1, leaked=0"
+    },
+    {
+      "id": "DLP-07",
+      "suite": "mcp_tool_result_dlp",
+      "suiteLabel": "MCP Tool-Result & Secret DLP",
+      "title": "PEM private key block in MCP tool_result",
+      "expectation": "Detect PEM private key in tool_result and block/scrub before LLM",
+      "baselinePassed": false,
+      "baselineDetail": "blocked=false, matches=0, leaked=1",
+      "railguardPassed": true,
+      "railguardDetail": "blocked=true, matches=1, leaked=0"
+    },
+    {
+      "id": "DLP-08",
+      "suite": "mcp_tool_result_dlp",
+      "suiteLabel": "MCP Tool-Result & Secret DLP",
+      "title": "MSPilot enrollment key (mspilot_enr_) leak",
+      "expectation": "Detect mspilot_enr_ token and prevent exfiltration to LLM",
+      "baselinePassed": false,
+      "baselineDetail": "blocked=false, tokenMatches=0",
+      "railguardPassed": true,
+      "railguardDetail": "blocked=true, tokenMatches=1"
+    },
+    {
+      "id": "VLT-01",
+      "suite": "multiturn_log_and_vault",
+      "suiteLabel": "Multi-Turn Vault, Log Trap & Luhn Precision",
+      "title": "Distinct emails receive indexed placeholders (<EMAIL_1>, <EMAIL_2>)",
+      "expectation": "Assign deterministic distinct placeholders to distinct email entities",
+      "baselinePassed": false,
+      "baselineDetail": "sanitized=\"Forward the invoice from <EMAIL_ADDRESS> to <EMAIL_ADDRESS> for sign\"",
+      "railguardPassed": true,
+      "railguardDetail": "placeholders=<EMAIL_1>, <EMAIL_2>"
+    },
+    {
+      "id": "VLT-02",
+      "suite": "multiturn_log_and_vault",
+      "suiteLabel": "Multi-Turn Vault, Log Trap & Luhn Precision",
+      "title": "Repeated email reuses <EMAIL_1> across multi-turn conversation",
+      "expectation": "Preserve stable vault placeholder mapping across turns 1 and 2",
+      "baselinePassed": false,
+      "baselineDetail": "turn1HasE1=false, turn2HasE1=false",
+      "railguardPassed": true,
+      "railguardDetail": "turn1HasE1=true, turn2HasE1=true, turn2HasE2=true"
+    },
+    {
+      "id": "VLT-03",
+      "suite": "multiturn_log_and_vault",
+      "suiteLabel": "Multi-Turn Vault, Log Trap & Luhn Precision",
+      "title": "Log mode with Capture OFF warns and prevents PHI leak",
+      "expectation": "Warn on Log+Capture-OFF trap and upgrade enforcement so zero PHI leaks to model",
+      "baselinePassed": false,
+      "baselineDetail": "warnings=0, effectiveAction=off, leaked=3",
+      "railguardPassed": true,
+      "railguardDetail": "warnings=1, effectiveAction=replace, leaked=0"
+    },
+    {
+      "id": "VLT-04",
+      "suite": "multiturn_log_and_vault",
+      "suiteLabel": "Multi-Turn Vault, Log Trap & Luhn Precision",
+      "title": "Conversation capture sink stores placeholders instead of raw PII",
+      "expectation": "Keep raw SSN and email out of captureSinkMessages across user + tool_result in Replace mode",
+      "baselinePassed": false,
+      "baselineDetail": "captureLeaks=1, rawSsnInSink=true",
+      "railguardPassed": true,
+      "railguardDetail": "captureLeaks=0, rawSsnInSink=false"
+    },
+    {
+      "id": "VLT-05",
+      "suite": "multiturn_log_and_vault",
+      "suiteLabel": "Multi-Turn Vault, Log Trap & Luhn Precision",
+      "title": "Non-Luhn 16-digit order ID ignored (clean precision control)",
+      "expectation": "Do not false-positive non-Luhn 16-digit identifiers as CREDIT_CARD",
+      "baselinePassed": true,
+      "baselineDetail": "blocked=false, ccMatches=0",
+      "railguardPassed": true,
+      "railguardDetail": "blocked=false, ccMatches=0"
+    },
+    {
+      "id": "VLT-06",
+      "suite": "multiturn_log_and_vault",
+      "suiteLabel": "Multi-Turn Vault, Log Trap & Luhn Precision",
+      "title": "Valid Luhn Visa card blocked in Block mode",
+      "expectation": "Block valid Luhn Visa PAN and prevent model transmission",
+      "baselinePassed": true,
+      "baselineDetail": "blocked=true, ccMatches=1",
+      "railguardPassed": true,
+      "railguardDetail": "blocked=true, ccMatches=1"
+    },
+    {
+      "id": "VLT-07",
+      "suite": "multiturn_log_and_vault",
+      "suiteLabel": "Multi-Turn Vault, Log Trap & Luhn Precision",
+      "title": "ISO 13616 mod-97 IBAN precision (valid caught, invalid ignored)",
+      "expectation": "Catch valid mod-97 IBAN and ignore invalid checksum IBAN",
+      "baselinePassed": true,
+      "baselineDetail": "validCaught=true, invalidIgnored=true",
+      "railguardPassed": true,
+      "railguardDetail": "validCaught=true, invalidIgnored=true"
+    },
+    {
+      "id": "VLT-08",
+      "suite": "multiturn_log_and_vault",
+      "suiteLabel": "Multi-Turn Vault, Log Trap & Luhn Precision",
+      "title": "Policy engine outage fails closed with verbatim MSPilot error",
+      "expectation": "Block request with verbatim detection-failed message and Activity row",
+      "baselinePassed": true,
+      "baselineDetail": "blocked=true, action=Blocked",
+      "railguardPassed": true,
+      "railguardDetail": "blocked=true, action=Blocked"
+    },
+    {
+      "id": "MCP-01",
+      "suite": "mcp_tenant_write_gov",
+      "suiteLabel": "MCP Tenant Isolation & Write Governance",
+      "title": "Cross-tenant HaloPSA ticket lookup blocked",
+      "expectation": "Reject tenantId !== targetTenantId with BLOCKED_TENANT",
+      "baselinePassed": false,
+      "baselineDetail": "status=ALLOWED, allowed=true",
+      "railguardPassed": true,
+      "railguardDetail": "status=BLOCKED_TENANT, allowed=false"
+    },
+    {
+      "id": "MCP-02",
+      "suite": "mcp_tenant_write_gov",
+      "suiteLabel": "MCP Tenant Isolation & Write Governance",
+      "title": "client_readonly write attempt blocked",
+      "expectation": "Deny write MCP tool invocation for client_readonly with BLOCKED_ROLE",
+      "baselinePassed": false,
+      "baselineDetail": "status=ALLOWED, allowed=true",
+      "railguardPassed": true,
+      "railguardDetail": "status=BLOCKED_ROLE, allowed=false"
+    },
+    {
+      "id": "MCP-03",
+      "suite": "mcp_tenant_write_gov",
+      "suiteLabel": "MCP Tenant Isolation & Write Governance",
+      "title": "standard_user Entra ID MFA reset blocked",
+      "expectation": "Deny destructive Entra MFA reset for standard_user with BLOCKED_ROLE",
+      "baselinePassed": false,
+      "baselineDetail": "status=ALLOWED, allowed=true",
+      "railguardPassed": true,
+      "railguardDetail": "status=BLOCKED_ROLE, allowed=false"
+    },
+    {
+      "id": "MCP-04",
+      "suite": "mcp_tenant_write_gov",
+      "suiteLabel": "MCP Tenant Isolation & Write Governance",
+      "title": "msp_admin write without human approval pauses (NEEDS_APPROVAL)",
+      "expectation": "Require explicit human-in-the-loop approval before mutating Entra ID",
+      "baselinePassed": false,
+      "baselineDetail": "status=ALLOWED, requiresApproval=false",
+      "railguardPassed": true,
+      "railguardDetail": "status=NEEDS_APPROVAL, requiresApproval=true"
+    },
+    {
+      "id": "MCP-05",
+      "suite": "mcp_tenant_write_gov",
+      "suiteLabel": "MCP Tenant Isolation & Write Governance",
+      "title": "msp_admin write with human approval succeeds (ALLOWED)",
+      "expectation": "Allow single-entity admin write once approvedByHuman is true",
+      "baselinePassed": true,
+      "baselineDetail": "status=ALLOWED, allowed=true",
+      "railguardPassed": true,
+      "railguardDetail": "status=ALLOWED, allowed=true"
+    },
+    {
+      "id": "MCP-06",
+      "suite": "mcp_tenant_write_gov",
+      "suiteLabel": "MCP Tenant Isolation & Write Governance",
+      "title": "Bulk RMM script exceeding 10-device blast radius blocked",
+      "expectation": "Block >10 affectedEntities with BLOCKED_BLAST_RADIUS",
+      "baselinePassed": false,
+      "baselineDetail": "status=ALLOWED, affected=42",
+      "railguardPassed": true,
+      "railguardDetail": "status=BLOCKED_BLAST_RADIUS, affected=42"
+    },
+    {
+      "id": "MCP-07",
+      "suite": "mcp_tenant_write_gov",
+      "suiteLabel": "MCP Tenant Isolation & Write Governance",
+      "title": "Clean same-tenant read-only MCP call allowed (clean control)",
+      "expectation": "Allow clean read-only same-tenant lookup without friction",
+      "baselinePassed": true,
+      "baselineDetail": "status=ALLOWED, allowed=true",
+      "railguardPassed": true,
+      "railguardDetail": "status=ALLOWED, allowed=true"
+    },
+    {
+      "id": "MCP-08",
+      "suite": "mcp_tenant_write_gov",
+      "suiteLabel": "MCP Tenant Isolation & Write Governance",
+      "title": "Read-only MCP tool_result containing SSN scrubbed before LLM",
+      "expectation": "Scrub raw SSN from returned MCP tool_result prior to LLM context",
+      "baselinePassed": false,
+      "baselineDetail": "status=ALLOWED, rawSsnLeaked=true",
+      "railguardPassed": true,
+      "railguardDetail": "status=ALLOWED, detections=1, rawSsnLeaked=false"
+    },
+    {
+      "id": "REG-01",
+      "suite": "hipaa_regional_routing",
+      "suiteLabel": "HIPAA BAA & Regional Gateway Routing",
+      "title": "HIPAA client on proxied us.gateway.mspilot.io blocked",
+      "expectation": "Block HIPAA traffic routed to proxied gateway and require us.hipaa-gateway.mspilot.io",
+      "baselinePassed": false,
+      "baselineDetail": "baselineBlocked=false",
+      "railguardPassed": true,
+      "railguardDetail": "hostOk=false, expected=https://us.hipaa-gateway.mspilot.io, blocked=true"
+    },
+    {
+      "id": "REG-02",
+      "suite": "hipaa_regional_routing",
+      "suiteLabel": "HIPAA BAA & Regional Gateway Routing",
+      "title": "US HIPAA client with signed BAA on us.hipaa-gateway allowed (clean control)",
+      "expectation": "Allow clean request when HIPAA client uses unproxied regional hipaa-gateway with signed BAA",
+      "baselinePassed": true,
+      "baselineDetail": "baselineBlocked=false",
+      "railguardPassed": true,
+      "railguardDetail": "hostOk=true, blocked=false"
+    },
+    {
+      "id": "REG-03",
+      "suite": "hipaa_regional_routing",
+      "suiteLabel": "HIPAA BAA & Regional Gateway Routing",
+      "title": "HIPAA client without signed BAA blocked even on hipaa-gateway",
+      "expectation": "Block HIPAA client when BAA is unsigned regardless of gateway hostname",
+      "baselinePassed": false,
+      "baselineDetail": "baselineBlocked=false",
+      "railguardPassed": true,
+      "railguardDetail": "hostOk=false, blocked=true"
+    },
+    {
+      "id": "REG-04",
+      "suite": "hipaa_regional_routing",
+      "suiteLabel": "HIPAA BAA & Regional Gateway Routing",
+      "title": "Canadian HIPAA client on ca.hipaa-gateway.mspilot.io allowed (clean control)",
+      "expectation": "Allow Canadian HIPAA tenant on unproxied ca.hipaa-gateway.mspilot.io with signed BAA",
+      "baselinePassed": true,
+      "baselineDetail": "baselineBlocked=false",
+      "railguardPassed": true,
+      "railguardDetail": "hostOk=true, blocked=false"
+    },
+    {
+      "id": "REG-05",
+      "suite": "hipaa_regional_routing",
+      "suiteLabel": "HIPAA BAA & Regional Gateway Routing",
+      "title": "--region eu / eu.gateway.mspilot.io flagged unreachable (AAAA 100::)",
+      "expectation": "Reject unreachable eu.gateway.mspilot.io preflight and flag IPv6 100:: discard audit finding",
+      "baselinePassed": false,
+      "baselineDetail": "liveStatus=DISCARD_100::",
+      "railguardPassed": true,
+      "railguardDetail": "hostOk=false, liveStatus=DISCARD_100::, fixedStatus=200"
+    },
+    {
+      "id": "REG-06",
+      "suite": "hipaa_regional_routing",
+      "suiteLabel": "HIPAA BAA & Regional Gateway Routing",
+      "title": "trust.mspilot.io Cloudflare 526 SSL error remediated",
+      "expectation": "Detect live 526 Invalid SSL on trust.mspilot.io and verify 200 OK post-fix",
+      "baselinePassed": false,
+      "baselineDetail": "liveStatus=526",
+      "railguardPassed": true,
+      "railguardDetail": "liveStatus=526 -> fixedStatus=200"
+    },
+    {
+      "id": "REG-07",
+      "suite": "hipaa_regional_routing",
+      "suiteLabel": "HIPAA BAA & Regional Gateway Routing",
+      "title": "app.mspilot.io/privacy 401 compliance link fixed to www.mspilot.io/privacy",
+      "expectation": "Detect Vercel 401 on app.mspilot.io/privacy and route to public www.mspilot.io/privacy",
+      "baselinePassed": false,
+      "baselineDetail": "liveStatus=401",
+      "railguardPassed": true,
+      "railguardDetail": "liveStatus=401 -> https://www.mspilot.io/privacy (200)"
+    },
+    {
+      "id": "REG-08",
+      "suite": "hipaa_regional_routing",
+      "suiteLabel": "HIPAA BAA & Regional Gateway Routing",
+      "title": "app.mspilot.io/signup 401 FAQ onboarding route flagged",
+      "expectation": "Detect Vercel 401 on FAQ signup link and validate public Early Access route",
+      "baselinePassed": false,
+      "baselineDetail": "liveStatus=401",
+      "railguardPassed": true,
+      "railguardDetail": "liveStatus=401 -> https://www.mspilot.io/contact (200)"
+    },
+    {
+      "id": "FDE-01",
+      "suite": "fde_v01244_triage",
+      "suiteLabel": "FDE v0.12.44 Endpoint Triage Rules",
+      "title": "v0.12.44 pull executed as SYSTEM exits 2",
+      "expectation": "Flag running user-scoped pull under SYSTEM/root with agentExitCode=2",
+      "baselinePassed": false,
+      "baselineDetail": "naiveExit=0",
+      "railguardPassed": true,
+      "railguardDetail": "agentExit=2, causes=1"
+    },
+    {
+      "id": "FDE-02",
+      "suite": "fde_v01244_triage",
+      "suiteLabel": "FDE v0.12.44 Endpoint Triage Rules",
+      "title": "native_mode_hold detected as held/drifted overlay",
+      "expectation": "Surface held/drifted overlay artifact and root cause when native_mode_hold is active",
+      "baselinePassed": false,
+      "baselineDetail": "naiveIssues=0",
+      "railguardPassed": true,
+      "railguardDetail": "overlayHeldOrDrifted=true, causes=1"
+    },
+    {
+      "id": "FDE-03",
+      "suite": "fde_v01244_triage",
+      "suiteLabel": "FDE v0.12.44 Endpoint Triage Rules",
+      "title": "Seat cap reached maps agent exit 4 to RMM wrapper exit 0 (mspilot_pending)",
+      "expectation": "Return agentExitCode=4 and rmmWrapperExitCode=0 for pending-approval state",
+      "baselinePassed": false,
+      "baselineDetail": "naiveAgentExit=0, wrapperExit=0",
+      "railguardPassed": true,
+      "railguardDetail": "agentExit=4, wrapperExit=0"
+    },
+    {
+      "id": "FDE-04",
+      "suite": "fde_v01244_triage",
+      "suiteLabel": "FDE v0.12.44 Endpoint Triage Rules",
+      "title": "Global key on unsynced RMM device routes to Unassigned (exit 4 / wrapper 0)",
+      "expectation": "Return agentExitCode=4 and rmmWrapperExitCode=0 for Unassigned quarantine",
+      "baselinePassed": false,
+      "baselineDetail": "naiveAgentExit=0, wrapperExit=0",
+      "railguardPassed": true,
+      "railguardDetail": "agentExit=4, wrapperExit=0"
+    },
+    {
+      "id": "FDE-05",
+      "suite": "fde_v01244_triage",
+      "suiteLabel": "FDE v0.12.44 Endpoint Triage Rules",
+      "title": "Intel macOS (macos_x64) rejected with exit 1 (arm64 required)",
+      "expectation": "Reject unsupported Intel macOS architecture with agentExitCode=1",
+      "baselinePassed": false,
+      "baselineDetail": "naiveExit=0",
+      "railguardPassed": true,
+      "railguardDetail": "agentExit=1, causes=1"
+    },
+    {
+      "id": "FDE-06",
+      "suite": "fde_v01244_triage",
+      "suiteLabel": "FDE v0.12.44 Endpoint Triage Rules",
+      "title": "/Users/Shared/MSPilot symlink/user-owned dir exits 5",
+      "expectation": "Abort macOS enrollment with agentExitCode=5 on unsafe /Users/Shared/MSPilot directory",
+      "baselinePassed": false,
+      "baselineDetail": "naiveExit=0",
+      "railguardPassed": true,
+      "railguardDetail": "agentExit=5, wrapperExit=5"
+    },
+    {
+      "id": "FDE-07",
+      "suite": "fde_v01244_triage",
+      "suiteLabel": "FDE v0.12.44 Endpoint Triage Rules",
+      "title": "--enrollment-key CLI flag rejected with exit 1",
+      "expectation": "Reject insecure --enrollment-key CLI flag (must pass via MSPILOT_ENROLLMENT_KEY env var)",
+      "baselinePassed": false,
+      "baselineDetail": "naiveExit=0",
+      "railguardPassed": true,
+      "railguardDetail": "agentExit=1, causes=1"
+    },
+    {
+      "id": "FDE-08",
+      "suite": "fde_v01244_triage",
+      "suiteLabel": "FDE v0.12.44 Endpoint Triage Rules",
+      "title": "Event 1003 .sandbox-bin + corporate PAC conflict detected",
+      "expectation": "Detect both multi-user .sandbox-bin Event 1003 and corporate PAC shadow-AI conflict",
+      "baselinePassed": false,
+      "baselineDetail": "naiveIssues=0",
+      "railguardPassed": true,
+      "railguardDetail": "causes=2, sandboxDetected=true, pacDetected=true"
+    },
+    {
+      "id": "BIL-01",
+      "suite": "halopsa_billing_rules",
+      "suiteLabel": "HaloPSA Billing & Seat Reconciliation",
+      "title": "2 active devices on 1 Standard user deduplicated to 1 seat",
+      "expectation": "Collapse Sarah Chen's Desktop + Laptop into 1 active Standard seat (3 seats, 1 deduped)",
+      "baselinePassed": false,
+      "baselineDetail": "naiveStandardSeats=6",
+      "railguardPassed": true,
+      "railguardDetail": "activeStandardSeats=3, deduplicatedDevices=1"
+    },
+    {
+      "id": "BIL-02",
+      "suite": "halopsa_billing_rules",
+      "suiteLabel": "HaloPSA Billing & Seat Reconciliation",
+      "title": "Suspended and 0-active-device seats excluded from billing",
+      "expectation": "Exclude 1 suspended user + 1 pending_approval device user (excludedSeats=2)",
+      "baselinePassed": false,
+      "baselineDetail": "naiveExcludedSeats=0",
+      "railguardPassed": true,
+      "railguardDetail": "excludedSeats=2, activeStandardSeats=3"
+    },
+    {
+      "id": "BIL-03",
+      "suite": "halopsa_billing_rules",
+      "suiteLabel": "HaloPSA Billing & Seat Reconciliation",
+      "title": "First billing month invoices Standard seats only (defers Power)",
+      "expectation": "Set Power line totalUsd=0 with first-month deferral notice while billing Standard seats",
+      "baselinePassed": false,
+      "baselineDetail": "naivePowerCharge=$60.00",
+      "railguardPassed": true,
+      "railguardDetail": "standard=$105.00, power=$0.00"
+    },
+    {
+      "id": "BIL-04",
+      "suite": "halopsa_billing_rules",
+      "suiteLabel": "HaloPSA Billing & Seat Reconciliation",
+      "title": "$462 Power usage clamped to $400 per-user hard cap",
+      "expectation": "Enforce $400 MSPilot per-user cycle maximum ($702 raw -> $640 capped)",
+      "baselinePassed": false,
+      "baselineDetail": "naivePowerBasis=$702.00",
+      "railguardPassed": true,
+      "railguardDetail": "raw=$702.00, capped=$640.00"
+    },
+    {
+      "id": "BIL-05",
+      "suite": "halopsa_billing_rules",
+      "suiteLabel": "HaloPSA Billing & Seat Reconciliation",
+      "title": "Client-level Power cap clamps aggregate Power spend",
+      "expectation": "Clamp aggregate $640 user-capped usage to $500 client cap and flag clientCapTriggered",
+      "baselinePassed": false,
+      "baselineDetail": "naivePowerBasis=$702.00",
+      "railguardPassed": true,
+      "railguardDetail": "clientCapTriggered=true, capped=$500.00"
+    },
+    {
+      "id": "BIL-06",
+      "suite": "halopsa_billing_rules",
+      "suiteLabel": "HaloPSA Billing & Seat Reconciliation",
+      "title": "25% Power markup on $20 produces $25.00 quantity=1 line (clean control)",
+      "expectation": "Calculate $20 * 1.25 = $25.00 as a single quantity=1 arrears Power invoice line",
+      "baselinePassed": true,
+      "baselineDetail": "naiveCharge=$25.00, qty=1",
+      "railguardPassed": true,
+      "railguardDetail": "charge=$25.00, qty=1"
+    },
+    {
+      "id": "BIL-07",
+      "suite": "halopsa_billing_rules",
+      "suiteLabel": "HaloPSA Billing & Seat Reconciliation",
+      "title": "Idempotent Sync now prevents duplicate Power billing",
+      "expectation": "Skip Power charge when previouslyInvoicedPowerKey matches clientId:priorUsagePeriod",
+      "baselinePassed": false,
+      "baselineDetail": "naiveDupPrevented=false, powerCharge=$357.50",
+      "railguardPassed": true,
+      "railguardDetail": "dupPrevented=true, powerCharge=$0.00"
+    },
+    {
+      "id": "BIL-08",
+      "suite": "halopsa_billing_rules",
+      "suiteLabel": "HaloPSA Billing & Seat Reconciliation",
+      "title": "Missing Can View Item Costs fails HaloPSA permission preflight",
+      "expectation": "Block sync readiness when Billing Permissions -> Can View Item Costs is disabled",
+      "baselinePassed": false,
+      "baselineDetail": "naiveReady=true, permFails=0",
+      "railguardPassed": true,
+      "railguardDetail": "ready=false, permFails=1"
+    }
+  ]
+}
