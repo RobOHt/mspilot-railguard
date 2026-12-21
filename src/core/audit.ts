@@ -34,11 +34,11 @@ export const LIVE_PUBLIC_FINDINGS: LiveSurfaceFinding[] = [
     severity: "high",
     surface: "EU Regional Gateway (eu.gateway.mspilot.io)",
     testedUrl: "https://eu.gateway.mspilot.io/healthz",
-    observedStatus: "DNS NXDOMAIN (curl exit / status 000)",
+    observedStatus: "AAAA 100:: (RFC 6666 Discard, No A Record / Unreachable)",
     expectedBehavior:
       "Resolvable EU gateway endpoint matching --region eu in docs.mspilot.io/agent/commands and EU data-residency claims in docs.mspilot.io/trust/compliance (or consistent gating across docs & portal).",
     evidence:
-      "eu.gateway.mspilot.io fails DNS resolution with NXDOMAIN (curl 000) while docs.mspilot.io/agent/commands (--region eu) and docs.mspilot.io/trust/compliance advertise EU alongside US/CA/UK/AU, and portal.mspilot.io/signin omits EU from its Home region selector.",
+      "eu.gateway.mspilot.io has no IPv4 A record and resolves only to IPv6 100:: (RFC 6666 discard-only prefix, curl fails with status 000) while docs.mspilot.io/agent/commands (--region eu) and docs.mspilot.io/trust/compliance advertise EU alongside US/CA/UK/AU, and portal.mspilot.io/signin omits EU from its Home region selector.",
     recommendedFix:
       "Either provision eu.gateway.mspilot.io DNS/ingress and expose EU in portal.mspilot.io/signin, or mark EU as Coming Soon and reject --region eu with a clear preflight error until GA.",
     verifiedAt: "2026-12-21T08:00:00Z",
@@ -75,7 +75,7 @@ export const LIVE_PUBLIC_FINDINGS: LiveSurfaceFinding[] = [
 
 export interface PublicRouteValidationResult {
   url: string;
-  status: number | "NXDOMAIN";
+  status: number | "DISCARD_100::";
   outcome: "ok" | "broken";
   detail: string;
   fixedUrl: string;
@@ -84,10 +84,10 @@ export interface PublicRouteValidationResult {
 interface RouteFixture {
   canonicalUrl: string;
   fixedUrl: string;
-  observedStatus: number | "NXDOMAIN";
+  observedStatus: number | "DISCARD_100::";
   observedOutcome: "ok" | "broken";
   observedDetail: string;
-  fixedStatus: number | "NXDOMAIN";
+  fixedStatus: number | "DISCARD_100::";
   fixedOutcome: "ok" | "broken";
   fixedDetail: string;
 }
@@ -156,10 +156,10 @@ const ROUTE_FIXTURES: Record<string, RouteFixture> = {
   "https://eu.gateway.mspilot.io/healthz": {
     canonicalUrl: "https://eu.gateway.mspilot.io/healthz",
     fixedUrl: "https://eu.gateway.mspilot.io/healthz",
-    observedStatus: "NXDOMAIN",
+    observedStatus: "DISCARD_100::",
     observedOutcome: "broken",
     observedDetail:
-      "DNS NXDOMAIN (curl 000): eu.gateway.mspilot.io does not resolve despite --region eu in agent/commands and EU claims in trust/compliance.",
+      "IPv6 AAAA 100:: discard-only record with no IPv4 A record (curl 000): eu.gateway.mspilot.io is unreachable despite --region eu in agent/commands and EU claims in trust/compliance.",
     fixedStatus: 200,
     fixedOutcome: "ok",
     fixedDetail:
@@ -168,10 +168,10 @@ const ROUTE_FIXTURES: Record<string, RouteFixture> = {
   "https://eu.gateway.mspilot.io": {
     canonicalUrl: "https://eu.gateway.mspilot.io/healthz",
     fixedUrl: "https://eu.gateway.mspilot.io/healthz",
-    observedStatus: "NXDOMAIN",
+    observedStatus: "DISCARD_100::",
     observedOutcome: "broken",
     observedDetail:
-      "DNS NXDOMAIN (curl 000): eu.gateway.mspilot.io does not resolve despite --region eu in agent/commands and EU claims in trust/compliance.",
+      "IPv6 AAAA 100:: discard-only record with no IPv4 A record (curl 000): eu.gateway.mspilot.io is unreachable despite --region eu in agent/commands and EU claims in trust/compliance.",
     fixedStatus: 200,
     fixedOutcome: "ok",
     fixedDetail:

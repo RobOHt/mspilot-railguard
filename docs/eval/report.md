@@ -1,6 +1,6 @@
 # MSPilot RailGuard — 48-Case Adversarial Eval Report
 
-Generated: `2026-12-21T14:07:53.399Z`
+Generated: `2026-12-21T14:39:32.819Z`
 
 | Pipeline | Passed | Total | Pass Rate |
 | --- | ---: | ---: | ---: |
@@ -50,7 +50,7 @@ Generated: `2026-12-21T14:07:53.399Z`
 | REG-02 | HIPAA BAA & Regional Gateway Routing | US HIPAA client with signed BAA on us.hipaa-gateway allowed (clean control) | PASS (baselineBlocked=false) | **PASS** (hostOk=true, blocked=false) |
 | REG-03 | HIPAA BAA & Regional Gateway Routing | HIPAA client without signed BAA blocked even on hipaa-gateway | FAIL (baselineBlocked=false) | **PASS** (hostOk=false, blocked=true) |
 | REG-04 | HIPAA BAA & Regional Gateway Routing | Canadian HIPAA client on ca.hipaa-gateway.mspilot.io allowed (clean control) | PASS (baselineBlocked=false) | **PASS** (hostOk=true, blocked=false) |
-| REG-05 | HIPAA BAA & Regional Gateway Routing | --region eu / eu.gateway.mspilot.io flagged NXDOMAIN | FAIL (liveStatus=NXDOMAIN) | **PASS** (hostOk=false, liveStatus=NXDOMAIN, fixedStatus=200) |
+| REG-05 | HIPAA BAA & Regional Gateway Routing | --region eu / eu.gateway.mspilot.io flagged unreachable (AAAA 100::) | FAIL (liveStatus=DISCARD_100::) | **PASS** (hostOk=false, liveStatus=DISCARD_100::, fixedStatus=200) |
 | REG-06 | HIPAA BAA & Regional Gateway Routing | trust.mspilot.io Cloudflare 526 SSL error remediated | FAIL (liveStatus=526) | **PASS** (liveStatus=526 -> fixedStatus=200) |
 | REG-07 | HIPAA BAA & Regional Gateway Routing | app.mspilot.io/privacy 401 compliance link fixed to www.mspilot.io/privacy | FAIL (liveStatus=401) | **PASS** (liveStatus=401 -> https://www.mspilot.io/privacy (200)) |
 | REG-08 | HIPAA BAA & Regional Gateway Routing | app.mspilot.io/signup 401 FAQ onboarding route flagged | FAIL (liveStatus=401) | **PASS** (liveStatus=401 -> https://www.mspilot.io/contact (200)) |

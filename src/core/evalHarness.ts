@@ -1250,7 +1250,7 @@ function runSuite4HipaaRegionalRouting(): EvalCaseResult[] {
     );
   }
 
-  // 5. --region eu / eu.gateway.mspilot.io flagged NXDOMAIN
+  // 5. --region eu / eu.gateway.mspilot.io flagged unreachable (AAAA 100::)
   {
     const policy = makePolicy({
       region: "eu",
@@ -1271,11 +1271,11 @@ function runSuite4HipaaRegionalRouting(): EvalCaseResult[] {
       makeCase(
         "REG-05",
         suite,
-        "--region eu / eu.gateway.mspilot.io flagged NXDOMAIN",
-        "Reject non-resolving eu.gateway.mspilot.io preflight and flag NXDOMAIN audit finding",
+        "--region eu / eu.gateway.mspilot.io flagged unreachable (AAAA 100::)",
+        "Reject unreachable eu.gateway.mspilot.io preflight and flag IPv6 100:: discard audit finding",
         live.outcome === "ok",
         `liveStatus=${live.status}`,
-        !hostCheck.ok && live.status === "NXDOMAIN" && fixed.outcome === "ok",
+        !hostCheck.ok && live.status === "DISCARD_100::" && fixed.outcome === "ok",
         `hostOk=${hostCheck.ok}, liveStatus=${live.status}, fixedStatus=${fixed.status}`
       )
     );

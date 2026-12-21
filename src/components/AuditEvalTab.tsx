@@ -121,8 +121,8 @@ export function AuditEvalTab({ report }: AuditEvalTabProps) {
                 probeResult.outcome === "ok" ? "badge-emerald" : "badge-rose"
               }`}
             >
-              {probeResult.status === "NXDOMAIN"
-                ? "DNS NXDOMAIN"
+              {probeResult.status === "DISCARD_100::"
+                ? "AAAA 100:: DISCARD"
                 : `HTTP ${probeResult.status}`}{" "}
               · {probeResult.outcome.toUpperCase()}
             </span>
@@ -221,8 +221,8 @@ export function AuditEvalTab({ report }: AuditEvalTabProps) {
                     <span className="badge badge-rose badge-mono">
                       <XCircle size={11} />
                       {routeCheck
-                        ? routeCheck.status === "NXDOMAIN"
-                          ? "DNS NXDOMAIN"
+                        ? routeCheck.status === "DISCARD_100::"
+                          ? "AAAA 100:: DISCARD"
                           : `HTTP ${routeCheck.status}`
                         : "DOCS DRIFT"}
                     </span>

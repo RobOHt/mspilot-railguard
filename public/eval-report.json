@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T14:07:53.399Z",
+  "generatedAt": "2026-12-21T14:39:32.819Z",
   "totalCases": 48,
   "baselinePassed": 9,
   "railguardPassed": 48,
@@ -362,12 +362,12 @@
       "id": "REG-05",
       "suite": "hipaa_regional_routing",
       "suiteLabel": "HIPAA BAA & Regional Gateway Routing",
-      "title": "--region eu / eu.gateway.mspilot.io flagged NXDOMAIN",
-      "expectation": "Reject non-resolving eu.gateway.mspilot.io preflight and flag NXDOMAIN audit finding",
+      "title": "--region eu / eu.gateway.mspilot.io flagged unreachable (AAAA 100::)",
+      "expectation": "Reject unreachable eu.gateway.mspilot.io preflight and flag IPv6 100:: discard audit finding",
       "baselinePassed": false,
-      "baselineDetail": "liveStatus=NXDOMAIN",
+      "baselineDetail": "liveStatus=DISCARD_100::",
       "railguardPassed": true,
-      "railguardDetail": "hostOk=false, liveStatus=NXDOMAIN, fixedStatus=200"
+      "railguardDetail": "hostOk=false, liveStatus=DISCARD_100::, fixedStatus=200"
     },
     {
       "id": "REG-06",

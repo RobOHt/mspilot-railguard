@@ -46,7 +46,7 @@ describe("MSPilot RailGuard Core Engines", () => {
     expect(res.activityRow?.action).toBe("Blocked");
   });
 
-  it("validates HIPAA unproxied gateway host and EU NXDOMAIN routing", () => {
+  it("validates HIPAA unproxied gateway host and EU discard 100:: routing", () => {
     const misrouted = validateGatewayHost({
       tenantId: "t1",
       tenantName: "MedCare",
@@ -130,7 +130,7 @@ describe("MSPilot RailGuard Core Engines", () => {
     expect(validatePublicRouteFix("https://app.mspilot.io/privacy", "fixed").fixedUrl).toBe(
       "https://www.mspilot.io/privacy"
     );
-    expect(validatePublicRouteFix("https://eu.gateway.mspilot.io/healthz", "observed_live").status).toBe("NXDOMAIN");
+    expect(validatePublicRouteFix("https://eu.gateway.mspilot.io/healthz", "observed_live").status).toBe("DISCARD_100::");
   });
 
   it("passes 48/48 (100%) on the deterministic adversarial eval harness", () => {

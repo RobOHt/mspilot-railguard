@@ -98,7 +98,7 @@ const TOOLS = [
   {
     name: "msp_audit_live_surface",
     description:
-      "Return the 5 verified Dec 21, 2026 MSPilot public surface findings (trust.mspilot.io 526, compliance legal 401s, eu.gateway NXDOMAIN, FAQ signup 401, stale changelog) and validate fixed routes.",
+      "Return the 5 verified Dec 21, 2026 MSPilot public surface findings (trust.mspilot.io 526, compliance legal 401s, eu.gateway IPv6 100:: discard, FAQ signup 401, stale changelog) and validate fixed routes.",
     inputSchema: {
       type: "object",
       properties: {

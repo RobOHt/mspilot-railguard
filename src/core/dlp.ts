@@ -205,7 +205,7 @@ export function validateGatewayHost(policy: DlpPolicyConfig): {
       ok: false,
       expectedHost,
       error:
-        "Gateway host eu.gateway.mspilot.io has no live DNS record (NXDOMAIN verified Dec 21, 2026) and is omitted from portal.mspilot.io/signin. Route to an active region (us, ca, uk, or au).",
+        "Gateway host eu.gateway.mspilot.io resolves only to the IPv6 discard address 100:: with no IPv4 A record (verified Dec 21, 2026) and is omitted from portal.mspilot.io/signin. Route to an active region (us, ca, uk, or au).",
     };
   }
 

@@ -182,7 +182,7 @@ function buildSlackUpdate(
       case "EXIT_5_MACOS_SHARED_DIR_UNSAFE":
         summaries.push("a shared MSPilot folder on the Mac had unsafe folder permissions and was blocked as a security precaution");
         break;
-      case "EXIT_3_EU_GATEWAY_NXDOMAIN":
+      case "EXIT_3_EU_GATEWAY_UNREACHABLE":
         summaries.push("the device was pointed to an EU gateway address that is not live; we need to switch it to an active regional gateway (such as UK)");
         break;
       case "EXIT_3_HIPAA_GATEWAY_OR_BAA_INVALID":
@@ -376,7 +376,7 @@ export function diagnoseEndpoint(input: EndpointDiagnosticInput): EndpointDiagno
     });
   }
 
-  // --- Exit 3 checks (EU NXDOMAIN, HIPAA gateway/BAA, regional host mismatch) ---
+  // --- Exit 3 checks (EU 100:: discard, HIPAA gateway/BAA, regional host mismatch) ---
   const isEuGateway =
     input.region === "eu" ||
     normalizedUrl.includes("eu.gateway.mspilot.io") ||
@@ -384,10 +384,10 @@ export function diagnoseEndpoint(input: EndpointDiagnosticInput): EndpointDiagno
 
   if (isEuGateway) {
     causes.push({
-      code: "EXIT_3_EU_GATEWAY_NXDOMAIN",
-      title: "eu.gateway.mspilot.io has no live DNS record — NXDOMAIN (exit 3)",
+      code: "EXIT_3_EU_GATEWAY_UNREACHABLE",
+      title: "eu.gateway.mspilot.io resolves only to IPv6 discard 100:: (exit 3)",
       evidence:
-        "enroll_error (exit 3): DNS resolution returned NXDOMAIN for eu.gateway.mspilot.io (verified Dec 21, 2026; omitted from portal.mspilot.io/signin).",
+        "enroll_error (exit 3): DNS returned only AAAA 100:: (RFC 6666 discard prefix, no IPv4 A record) for eu.gateway.mspilot.io (verified Dec 21, 2026; omitted from portal.mspilot.io/signin).",
       remediation:
         "Switch enrollment to an active regional gateway (https://uk.gateway.mspilot.io, us, ca, or au) matching the tenant's portal region.",
       exitCode: 3,
