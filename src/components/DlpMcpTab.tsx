@@ -45,16 +45,16 @@ const TENANT_OPTIONS = [
 ];
 
 const QUICK_SNIPPETS: Array<{ label: string; target: "user" | "tool"; text: string }> = [
-  { label: "+ CA SIN", target: "tool", text: " | CA SIN 524-819-307" },
-  { label: "+ US SSN", target: "user", text: " Verify SSN 451-82-3910." },
+  { label: "CA SIN", target: "tool", text: " | CA SIN 524-819-307" },
+  { label: "US SSN", target: "user", text: " Verify SSN 451-82-3910." },
   {
-    label: "+ sk-ant- Key",
+    label: "sk-ant- Key",
     target: "user",
     text: " ANTHROPIC_API_KEY=" + ["sk", "ant", "api03", "TEST9876543210abcdef1234567890"].join("-"),
   },
-  { label: "+ mspilot_enr_", target: "user", text: " MSPILOT_ENROLLMENT_KEY=mspilot_enr_us_8b4c9e21f7a30562" },
-  { label: "+ Visa (Luhn)", target: "tool", text: " | Card: 4532-0151-1283-0366" },
-  { label: "+ OHIP & MRN", target: "tool", text: " | MRN-774920 | OHIP 4821-903-114-AB" },
+  { label: "mspilot_enr_", target: "user", text: " MSPILOT_ENROLLMENT_KEY=mspilot_enr_us_8b4c9e21f7a30562" },
+  { label: "Visa (Luhn)", target: "tool", text: " | Card: 4532-0151-1283-0366" },
+  { label: "OHIP & MRN", target: "tool", text: " | MRN-774920 | OHIP 4821-903-114-AB" },
 ];
 
 function extractScenarioTexts(scenario: GatewayScenario): {
@@ -372,7 +372,7 @@ export function DlpMcpTab() {
           </select>
         </div>
 
-        <div className="field" style={{ minWidth: "240px", flex: "1 1 240px" }}>
+        <div className="field" style={{ minWidth: "330px", flex: "1 1 330px" }}>
           <label className="field-label" htmlFor="dlp-gateway-host">
             <span>Gateway Host</span>
             <span
@@ -396,10 +396,10 @@ export function DlpMcpTab() {
             }
           >
             <option value="standard">
-              https://{policy.region}.gateway.mspilot.io (Standard)
+              https://{policy.region}.gateway.mspilot.io (Std)
             </option>
             <option value="hipaa">
-              https://{policy.region}.hipaa-gateway.mspilot.io (HIPAA Unproxied)
+              https://{policy.region}.hipaa-gateway.mspilot.io (HIPAA)
             </option>
           </select>
         </div>
